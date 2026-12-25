@@ -17,11 +17,11 @@ jobs:
 
   semgrep:
     runs-on: ubuntu-latest
-    container:
-      image: semgrep/semgrep
     steps:
       - uses: actions/checkout@v4
-      - run: semgrep scan --config p/security-audit --error
+      - run: pip install semgrep
+      - run: semgrep scan --config p/security-audit --error --metrics=off .
+
 
   trivy:
     runs-on: ubuntu-latest
