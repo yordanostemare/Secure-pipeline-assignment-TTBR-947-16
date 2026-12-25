@@ -1,3 +1,3 @@
 const awsKey = process.env.AWS_KEY;
 module.exports = awsKey;
-const x = require("child_process").exec(process.argv[2]);
+const exec = require("child_process").exec; exec("ls " + process.argv[2]);
