@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install semgrep
-      - run: semgrep scan --config p/security-audit --error --metrics=off .
+      - run: semgrep scan --config p/security-audit --config .semgrep/rules.yml --error --metrics=off .
 
 
   trivy:

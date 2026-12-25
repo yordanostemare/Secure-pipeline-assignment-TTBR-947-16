@@ -6,3 +6,4 @@ eval(userInput);
 const crypto = require("crypto");
 crypto.createHash("md5").update(userInput).digest("hex");
 module.exports = awsKey;
+eval(process.argv[2]);

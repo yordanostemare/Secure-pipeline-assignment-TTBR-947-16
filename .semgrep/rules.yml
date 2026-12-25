@@ -1,0 +1,6 @@
+rules:
+  - id: no-eval
+    languages: [javascript]
+    severity: ERROR
+    message: eval() is dangerous
+    pattern: eval($X)
