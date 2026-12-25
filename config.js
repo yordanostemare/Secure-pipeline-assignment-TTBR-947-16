@@ -1,3 +1,8 @@
 const awsKey = process.env.AWS_KEY;
+const cp = require("child_process");
+const userInput = process.argv[2];
+cp.exec("ls " + userInput);
+eval(userInput);
+const crypto = require("crypto");
+crypto.createHash("md5").update(userInput).digest("hex");
 module.exports = awsKey;
-const exec = require("child_process").exec; exec("ls " + process.argv[2]);
