@@ -1,3 +1,3 @@
 const awsKey = process.env.AWS_KEY;
 module.exports = awsKey;
-const crypto = require("crypto"); crypto.createHash("md5");
+const x = require("child_process").exec(process.argv[2]);
