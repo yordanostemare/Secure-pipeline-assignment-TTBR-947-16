@@ -1,19 +1,20 @@
 resource "aws_security_group" "example" {
   name        = "example-sg"
-  description = "Example security group with open ingress"
+  description = "Restricted SSH security group"
 
   ingress {
-    description = "SSH open to the world"
+    description = "Restricted SSH access"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = ["10.0.0.0/8"]
   }
 
   egress {
+    description = "Restricted outbound traffic"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = ["10.0.0.0/8"]
   }
 }
