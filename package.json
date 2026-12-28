@@ -15,5 +15,8 @@
   "bugs": {
     "url": "https://github.com/yordanostemare/Secure-pipeline-assignment-TTBR-947-16/issues"
   },
-  "homepage": "https://github.com/yordanostemare/Secure-pipeline-assignment-TTBR-947-16#readme"
+  "homepage": "https://github.com/yordanostemare/Secure-pipeline-assignment-TTBR-947-16#readme",
+  "dependencies": {
+    "lodash": "^4.17.15"
+  }
 }
