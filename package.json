@@ -17,6 +17,6 @@
   },
   "homepage": "https://github.com/yordanostemare/Secure-pipeline-assignment-TTBR-947-16#readme",
   "dependencies": {
-    "lodash": "^4.17.15"
+    "lodash": "^4.18.1"
   }
 }
