@@ -1,9 +1,13 @@
 const awsKey = process.env.AWS_KEY;
-const cp = require("child_process");
-const userInput = process.argv[2];
-cp.exec("ls " + userInput);
-eval(userInput);
+const { execFileSync } = require("child_process");
 const crypto = require("crypto");
-crypto.createHash("md5").update(userInput).digest("hex");
-module.exports = awsKey;
-eval(process.argv[2]);
+
+const userInput = process.argv[2] || "";
+const safeOutput = execFileSync("ls", ["-la"], { encoding: "utf8" });
+const digest = crypto.createHash("sha256").update(userInput).digest("hex");
+
+module.exports = {
+  awsKey,
+  digest,
+  safeOutputLength: safeOutput.length
+};

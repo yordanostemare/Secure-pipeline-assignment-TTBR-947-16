@@ -18,3 +18,8 @@ resource "aws_security_group" "example" {
     cidr_blocks = ["10.0.0.0/8"]
   }
 }
+
+resource "aws_network_interface" "example" {
+  subnet_id       = "subnet-00000000"
+  security_groups = [aws_security_group.example.id]
+}
