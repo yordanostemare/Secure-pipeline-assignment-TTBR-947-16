@@ -21,7 +21,6 @@ jobs:
 
   security-soft-gate:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -32,13 +31,17 @@ jobs:
           scan-type: fs
           scan-ref: .
           severity: MEDIUM,LOW
-          format: sarif
-          output: soft-gate-report.sarif
+          format: json
+          output: soft-gate-report.json
           exit-code: "0"
+
+      - name: Ensure Soft Gate Report Exists
+        if: always()
+        run: test -f soft-gate-report.json || echo '{"results":[]}' > soft-gate-report.json
 
       - name: Upload Soft Gate Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: soft-gate-report
-          path: soft-gate-report.sarif
+          path: soft-gate-report.json
