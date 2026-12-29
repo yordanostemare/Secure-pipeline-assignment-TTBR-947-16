@@ -57,15 +57,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
       - name: Run OWASP ZAP Baseline Scan
-        run: |
-          mkdir -p zap-report
-          docker run --rm -v "$(pwd)/zap-report:/zap/wrk:rw" \
-            -t ghcr.io/zaproxy/zaproxy:stable \
-            zap-baseline.py -t https://example.com -J report.json -r report.html || true
-      - name: Upload ZAP Report Artifact
-        if: always()
-        uses: actions/upload-artifact@v4
+        uses: zaproxy/action-baseline@v0.12.0
         with:
-          name: zap-scan
-          path: zap-report/
-          if-no-files-found: ignore
+          target: "https://example.com"
+          allow_issue_writing: false
+          fail_action: false
