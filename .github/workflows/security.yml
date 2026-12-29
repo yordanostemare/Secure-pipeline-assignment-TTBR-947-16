@@ -87,3 +87,4 @@ jobs:
           target: "https://example.com"
           allow_issue_writing: false
           fail_action: false
+          artifact_name: "zap-report"
