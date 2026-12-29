@@ -1,0 +1,29 @@
+version: 1
+policy_name: secure-cicd-gates
+owner: cybersecurity-team
+
+gates:
+  hard_gate:
+    name: critical-blocker
+    severities:
+      - CRITICAL
+    action: fail
+    block_merge: true
+
+  soft_gate:
+    name: medium-low-advisory
+    severities:
+      - MEDIUM
+      - LOW
+    action: warn
+    upload_report: true
+    block_merge: false
+
+exceptions:
+  - id: CVE-2023-45857
+    action: ignore
+    reason: Temporary waiver while waiting on verified upstream patch
+    approved_by: security-lead
+    created_at: 2026-12-29
+    expires_at: 2027-01-28
+    expiration_days: 30
