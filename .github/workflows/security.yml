@@ -60,5 +60,6 @@ jobs:
         uses: zaproxy/action-baseline@v0.12.0
         with:
           target: "https://example.com"
+          artifact_name: "zap-scan"
           allow_issue_writing: false
           fail_action: false
