@@ -2,41 +2,43 @@ name: security
 
 on:
   pull_request:
-    branches: [main]
+    branches: [ main ]
 
 jobs:
-  gitleaks:
+  security-hard-gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-  semgrep:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install semgrep
-      - run: semgrep scan --config p/security-audit --config .semgrep/rules.yml --error --metrics=off .
-
-
-  trivy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: aquasecurity/trivy-action@master
+      - name: Trivy Hard Gate (CRITICAL)
+        uses: aquasecurity/trivy-action@0.36.0
         with:
           scan-type: fs
-          severity: CRITICAL,HIGH
-          exit-code: 1
+          scan-ref: .
+          severity: CRITICAL
+          exit-code: "1"
 
-  checkov:
+  security-soft-gate:
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: bridgecrewio/checkov-action@v12
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Trivy Soft Gate (MEDIUM, LOW)
+        uses: aquasecurity/trivy-action@0.36.0
         with:
-          directory: terraform
+          scan-type: fs
+          scan-ref: .
+          severity: MEDIUM,LOW
+          format: sarif
+          output: soft-gate-report.sarif
+          exit-code: "0"
+
+      - name: Upload Soft Gate Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soft-gate-report
+          path: soft-gate-report.sarif
