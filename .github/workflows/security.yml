@@ -1,5 +1,4 @@
 name: security
-
 on:
   pull_request:
     branches: [main]
@@ -22,16 +21,16 @@ jobs:
       - run: pip install semgrep
       - run: semgrep scan --config p/security-audit --config .semgrep/rules.yml --error --metrics=off .
 
-
   trivy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: aquasecurity/trivy-action@master
+      - uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           severity: CRITICAL,HIGH
-          exit-code: 1
+          exit-code: "1"
+          trivyignores: .trivyignore
 
   checkov:
     runs-on: ubuntu-latest
@@ -40,3 +39,52 @@ jobs:
       - uses: bridgecrewio/checkov-action@v12
         with:
           directory: terraform
+
+  security-hard-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          severity: CRITICAL
+          exit-code: "1"
+          trivyignores: .trivyignore
+
+  security-soft-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          severity: MEDIUM,LOW
+          exit-code: "0"
+          format: json
+          output: soft-gate-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soft-gate-report
+          path: soft-gate-report.json
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci
+
+  dast-scan:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run OWASP ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: "https://example.com"
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: "zap-report"
