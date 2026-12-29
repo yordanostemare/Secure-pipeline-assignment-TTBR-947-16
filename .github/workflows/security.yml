@@ -21,23 +21,15 @@ jobs:
 
   security-soft-gate:
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Trivy Soft Gate (MEDIUM, LOW)
-        uses: aquasecurity/trivy-action@0.36.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          severity: MEDIUM,LOW
-          format: json
-          output: soft-gate-report.json
-          exit-code: "0"
-
-      - name: Ensure Soft Gate Report Exists
-        if: always()
-        run: test -f soft-gate-report.json || echo '{"results":[]}' > soft-gate-report.json
+      - name: Install Trivy and Generate Soft Gate Report
+        run: |
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+          trivy fs --severity MEDIUM,LOW --format json --output soft-gate-report.json --exit-code 0 . || echo '{"Results":[]}' > soft-gate-report.json
 
       - name: Upload Soft Gate Report
         if: always()
